@@ -1,86 +1,97 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0756a5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0757b8">
 <title>ماركت العباسي</title>
 <style>
-:root{--blue:#0756a5;--deep:#063b76;--light:#eef6ff;--ink:#14243a}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#eaf4ff,#fff 55%);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--deep),#0876d1);color:#fff;text-align:center;padding:28px 16px 34px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #0756a533}
-.logo{width:76px;height:76px;border:2px solid #ffffff88;border-radius:23px;margin:0 auto 12px;display:grid;place-items:center;font-size:35px;background:#ffffff18}
-h1{margin:0;font-size:27px}header p{margin:8px 0 0;color:#e4f2ff}
-main{max-width:560px;margin:22px auto;padding:0 16px 36px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.tile{border:1px solid #d8e8fa;background:#fff;border-radius:20px;min-height:126px;padding:17px 12px;text-align:center;box-shadow:0 5px 16px #174b7d12;cursor:pointer;color:var(--deep);font:inherit;transition:.15s}
-.tile:active{transform:scale(.98)}.tile .ico{font-size:31px;display:block;margin-bottom:9px}.tile b{font-size:17px}
-.tile:last-child{grid-column:1/-1;min-height:105px}
-.panel{display:none;margin-top:17px;background:#fff;border:1px solid #d8e8fa;border-radius:20px;padding:18px;box-shadow:0 8px 24px #174b7d12}
-.panel.open{display:block}.panel h2{margin:0 0 14px;color:var(--deep);font-size:20px}
-.item{padding:12px;border:1px solid #e2edf8;border-radius:13px;margin:9px 0;background:#fbfdff}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
-a,.action{display:inline-block;text-decoration:none;background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:bold;font-size:14px}
-.secondary{background:#e8f2ff;color:var(--deep)}.muted{color:#60748c;font-size:13px}
-footer{text-align:center;color:#72849a;font-size:12px;padding:15px}
-input,textarea{width:100%;border:1px solid #cbdced;border-radius:10px;padding:11px;font:inherit;margin:5px 0 12px;background:#fff}
-textarea{min-height:75px;resize:vertical}label{font-size:13px;font-weight:bold;color:#35516e}
-.admin{margin-top:22px;text-align:center}.admin button{background:none;border:0;color:#6d8197;text-decoration:underline}
-.adminbox{display:none;text-align:right}.adminbox.open{display:block}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.offer-img{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-top:8px}
-@media(max-width:360px){.grid{gap:9px}.tile{min-height:112px;padding:12px 8px}}
+:root{--blue:#0757b8;--navy:#07336d;--pale:#eef6ff;--ink:#18324f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf4ff,#fff 42%);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#064b9f,#1684df);color:#fff;text-align:center;padding:30px 16px 26px;border-radius:0 0 28px 28px;box-shadow:0 8px 25px #0757b833}
+.logo{width:76px;height:76px;margin:0 auto 10px;border:2px solid #ffffff99;border-radius:24px;display:grid;place-items:center;font-size:34px;background:#ffffff20}
+h1{margin:5px 0;font-size:28px}header p{margin:8px 0 0;color:#e5f2ff}
+main{max-width:620px;margin:22px auto;padding:0 15px 36px}
+.section-title{font-size:18px;font-weight:bold;margin:20px 4px 12px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:white;border:1px solid #dceaff;border-radius:18px;padding:18px 12px;text-align:center;box-shadow:0 5px 16px #164b8510;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--navy);text-decoration:none;font-weight:bold}
+.tile .emoji{font-size:27px}.tile:active{transform:scale(.98)}
+.panel{background:white;border:1px solid #dceaff;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 5px 16px #164b8510}
+.subbtn{display:block;text-align:center;padding:13px;margin:9px 0;border-radius:13px;background:var(--pale);color:var(--navy);text-decoration:none;font-weight:bold;border:1px solid #d9eaff}
+.small{font-size:13px;color:#62758b;line-height:1.7}
+button{font:inherit;cursor:pointer;border:0}
+.primary{background:var(--blue);color:#fff;padding:13px 18px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
+input,textarea{width:100%;padding:12px;border:1px solid #cbdcf0;border-radius:10px;font:inherit;margin:5px 0 12px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+#admin{display:none}#admin.show{display:block}
+#status{margin-top:10px;font-size:13px}
+footer{text-align:center;color:#72849a;font-size:12px;padding:12px}
+@media(max-width:390px){h1{font-size:24px}.tile{min-height:95px}}
 </style>
 </head>
 <body>
-<header><div class="logo">🛒</div><h1>ماركت العباسي</h1><p>كل احتياجاتك في مكان واحد</p></header>
+<header>
+ <div class="logo">🛒</div>
+ <h1 id="storeName">ماركت العباسي</h1>
+ <p id="tagline">كل احتياجاتك في مكان واحد</p>
+</header>
 <main>
-<div class="grid">
-<button class="tile" onclick="showPanel('offers')"><span class="ico">🎁</span><b>العروض</b></button>
-<button class="tile" onclick="showPanel('delivery')"><span class="ico">🛵</span><b>الدليفري</b></button>
-<button class="tile" onclick="showPanel('contacts')"><span class="ico">☎️</span><b>التواصل</b></button>
-<button class="tile" onclick="showPanel('location')"><span class="ico">📍</span><b>موقع المحل</b></button>
-<button class="tile" onclick="showPanel('payment')"><span class="ico">💳</span><b>الدفع الإلكتروني</b></button>
-</div>
-<section id="offers" class="panel"><h2>🎁 العروض</h2><div id="offerList"></div></section>
-<section id="delivery" class="panel"><h2>🛵 الدليفري</h2><p>لطلب الدليفري تواصل معنا مباشرة.</p><div class="actions"><a id="deliveryCall" href="tel:01006760999">اتصال بالدليفري</a><a id="deliveryWa" class="secondary" href="https://wa.me/201006760999" target="_blank">واتساب</a></div></section>
-<section id="contacts" class="panel"><h2>☎️ التواصل</h2><div id="contactList"></div></section>
-<section id="location" class="panel"><h2>📍 موقع المحل</h2><p>اضغط لفتح موقع المحل على خرائط Google.</p><a id="mapLink" href="https://maps.app.goo.gl/xZQP3p8Xy9PgwATi6" target="_blank">افتح الموقع على الخريطة</a></section>
-<section id="payment" class="panel"><h2>💳 الدفع الإلكتروني</h2><div class="item"><b>InstaPay</b><p id="instaHandle">kiqef@instapay</p><label for="amount">المبلغ (اختياري)</label><input id="amount" type="number" min="1" placeholder="اكتب المبلغ بالجنيه"><div class="actions"><button class="action" onclick="copyInsta()">نسخ عنوان InstaPay</button><a class="secondary" href="https://www.instapay.eg/" target="_blank">فتح InstaPay</a></div><p class="muted">راجع بيانات المستفيد والمبلغ داخل تطبيق InstaPay قبل تأكيد التحويل.</p></div><div class="item"><b>فودافون كاش – الحاج خالد</b><p id="vodafone1Text">01014969691</p><a id="vodafone1Call" href="tel:01014969691">اتصال</a></div><div class="item"><b>فودافون كاش – الحاجة</b><p id="vodafone2Text">01068065558</p><a id="vodafone2Call" href="tel:01068065558">اتصال</a></div></section>
-<div class="admin"><button onclick="toggleAdmin()">لوحة التحكم</button></div>
-<section id="adminBox" class="panel adminbox">
-<h2>⚙️ لوحة التحكم</h2>
-<div id="loginArea"><label>الرقم السري</label><input id="pin" type="password" inputmode="numeric" placeholder="أدخل الرقم السري"><button class="action" onclick="login()">دخول</button><p id="loginMsg" class="muted"></p></div>
-<div id="editArea" style="display:none">
-<label>العروض (كل عرض في سطر)</label><textarea id="offersText" placeholder="مثال: عرض السكر 1 كجم - 30 جنيه"></textarea>
-<label>رابط صورة العرض (اختياري، صورة واحدة)</label><input id="offerImage" placeholder="https://...">
-<label>رقم الدليفري</label><input id="deliveryPhone">
-<label>اسم ورقم التواصل الأول</label><input id="contact1">
-<label>اسم ورقم التواصل الثاني</label><input id="contact2">
-<label>رابط موقع المحل</label><input id="mapUrl">
-<label>عنوان InstaPay</label><input id="insta">
-<div class="row"><div><label>فودافون كاش 1</label><input id="vod1"></div><div><label>فودافون كاش 2</label><input id="vod2"></div></div>
-<button class="action" onclick="saveSettings()">حفظ التعديلات</button>
-<hr>
-<h2>تغيير الرقم السري</h2><label>الرقم السري الجديد</label><input id="newPin" type="password" inputmode="numeric"><button class="action secondary" onclick="changePin()">تغيير الرقم السري</button>
-<p id="saveMsg" class="muted"></p>
-</div></section>
-</main><footer>ماركت العباسي ©</footer>
+ <div class="section-title">خدماتنا</div>
+ <div class="grid">
+  <a class="tile" href="#offers"><span class="emoji">🏷️</span>العروض</a>
+  <a class="tile" href="#delivery"><span class="emoji">🛵</span>الدليفري</a>
+  <a class="tile" href="#contacts"><span class="emoji">☎️</span>التواصل</a>
+  <a class="tile" id="mapTile" target="_blank" rel="noopener"><span class="emoji">📍</span>موقع المحل</a>
+  <a class="tile" href="#payments"><span class="emoji">💳</span>الدفع الإلكتروني</a>
+ </div>
+ <section class="panel" id="offers"><div class="section-title">🏷️ العروض</div><div id="offersText">تابع أحدث عروض ماركت العباسي.</div><a id="offerImageLink" class="subbtn" target="_blank" rel="noopener" style="display:none">شاهد صورة العرض</a></section>
+ <section class="panel" id="delivery"><div class="section-title">🛵 الدليفري</div><div id="deliveryText">اطلب احتياجاتك بالتليفون أو واتساب.</div><a class="subbtn" id="deliveryCall">اتصال بالدليفري</a><a class="subbtn" id="deliveryWa" target="_blank" rel="noopener">واتساب الدليفري</a></section>
+ <section class="panel" id="contacts"><div class="section-title">☎️ التواصل</div><a class="subbtn" id="khaledCall">اتصال بالحاج خالد العباسي</a><a class="subbtn" id="ahmedCall">اتصال بأحمد كرم</a></section>
+ <section class="panel" id="payments"><div class="section-title">💳 الدفع الإلكتروني</div><div class="small">اختر وسيلة الدفع واتبع التعليمات داخل التطبيق.</div><a class="subbtn" id="insta" target="_blank" rel="noopener">InstaPay: kiqef@instapay</a><a class="subbtn" id="vod1">فودافون كاش - الحاج خالد</a><a class="subbtn" id="vod2">فودافون كاش - الحاجة</a></section>
+ <section class="panel"><button class="primary" id="adminOpen">لوحة التحكم</button><div id="admin">
+  <div class="section-title">تعديل بيانات الصفحة</div>
+  <label>الرقم السري</label><input id="pin" type="password" inputmode="numeric" placeholder="أدخل الرقم السري">
+  <label>اسم الصفحة</label><input id="fName">
+  <label>عبارة ترحيب</label><input id="fTagline">
+  <label>نص العروض</label><textarea id="fOffers"></textarea>
+  <label>رابط صورة العرض (اختياري)</label><input id="fOfferImage" type="url" placeholder="https://...">
+  <label>رقم الدليفري</label><input id="fDelivery" inputmode="tel">
+  <label>رقم الحاج خالد</label><input id="fKhaled" inputmode="tel">
+  <label>رقم أحمد كرم</label><input id="fAhmed" inputmode="tel">
+  <label>رابط الموقع على خرائط Google</label><input id="fMap" type="url">
+  <label>حساب InstaPay</label><input id="fInsta">
+  <label>فودافون كاش الحاج خالد</label><input id="fVod1" inputmode="tel">
+  <label>فودافون كاش الحاجة</label><input id="fVod2" inputmode="tel">
+  <button class="primary" id="save">حفظ التعديلات للجميع</button>
+  <div id="status" class="small"></div>
+ </div></section>
+ <footer>ماركت العباسي • صفحة QR الرسمية</footer>
+</main>
 <script>
-const defaults={offers:[],offerImage:"",deliveryPhone:"01006760999",contact1:"الحاج خالد العباسي|01014969691",contact2:"أحمد كرم|01061906867",mapUrl:"https://maps.app.goo.gl/xZQP3p8Xy9PgwATi6",insta:"kiqef@instapay",vod1:"01014969691",vod2:"01068065558"};
-let data={...defaults},adminPin="";
-function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));document.getElementById(id).classList.add('open');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'});}
-function toggleAdmin(){document.getElementById('adminBox').classList.toggle('open');}
-function phoneDigits(v){return String(v||'').replace(/[^0-9]/g,'')}
-function waNumber(v){let n=phoneDigits(v);if(n.startsWith('0'))n='2'+n;return n}
-function contactCard(raw){let parts=String(raw||'').split('|');let name=parts[0]||'تواصل';let phone=parts[1]||'';return `<div class="item"><b>${escapeHtml(name)}</b><p>${escapeHtml(phone)}</p><div class="actions"><a href="tel:${phoneDigits(phone)}">اتصال</a><a class="secondary" href="https://wa.me/${waNumber(phone)}" target="_blank">واتساب</a></div></div>`}
-function render(){document.getElementById('offerList').innerHTML=(data.offers||[]).length?(data.offers||[]).map(x=>`<div class="item">${escapeHtml(x)}</div>`).join(''):'<p class="muted">لا توجد عروض حالياً. تابعنا لمعرفة الجديد.</p>';if(data.offerImage){document.getElementById('offerList').insertAdjacentHTML('beforeend',`<img class="offer-img" src="${escapeAttr(data.offerImage)}" alt="صورة عرض" onerror="this.style.display='none'">`)}let d=data.deliveryPhone||defaults.deliveryPhone;document.getElementById('deliveryCall').href='tel:'+phoneDigits(d);document.getElementById('deliveryWa').href='https://wa.me/'+waNumber(d);document.getElementById('contactList').innerHTML=contactCard(data.contact1)+contactCard(data.contact2);document.getElementById('mapLink').href=data.mapUrl||defaults.mapUrl;document.getElementById('instaHandle').textContent=data.insta||defaults.insta;document.getElementById('vodafone1Text').textContent=data.vod1||defaults.vod1;document.getElementById('vodafone1Call').href='tel:'+phoneDigits(data.vod1||defaults.vod1);document.getElementById('vodafone2Text').textContent=data.vod2||defaults.vod2;document.getElementById('vodafone2Call').href='tel:'+phoneDigits(data.vod2||defaults.vod2);}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function escapeAttr(s){return escapeHtml(s)}
-async function load(){try{let r=await fetch('/api/config');if(r.ok){let j=await r.json();data={...defaults,...j};}}catch(e){}render();}
-function toggleAdmin(){document.getElementById('adminBox').classList.toggle('open')}
-async function login(){adminPin=document.getElementById('pin').value;let r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'login',pin:adminPin})});let j=await r.json();document.getElementById('loginMsg').textContent=j.ok?'تم الدخول':'الرقم السري غير صحيح';if(j.ok){document.getElementById('editArea').style.display='block';fillForm();}}
-function fillForm(){offersText.value=(data.offers||[]).join('\n');offerImage.value=data.offerImage||'';deliveryPhone.value=data.deliveryPhone||'';contact1.value=data.contact1||'';contact2.value=data.contact2||'';mapUrl.value=data.mapUrl||'';insta.value=data.insta||'';vod1.value=data.vod1||'';vod2.value=data.vod2||'';}
-async function saveSettings(){let next={offers:offersText.value.split('\n').map(x=>x.trim()).filter(Boolean),offerImage:offerImage.value.trim(),deliveryPhone:deliveryPhone.value.trim(),contact1:contact1.value.trim(),contact2:contact2.value.trim(),mapUrl:mapUrl.value.trim(),insta:insta.value.trim(),vod1:vod1.value.trim(),vod2:vod2.value.trim()};let r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'save',pin:adminPin,data:next})});let j=await r.json();saveMsg.textContent=j.ok?'تم الحفظ. ستظهر التعديلات للعملاء عند تحديث الصفحة.':'تعذر الحفظ؛ تحقق من إعداد Cloudflare KV والرقم السري.';if(j.ok){data={...defaults,...next};render();}}
-async function changePin(){let p=newPin.value.trim();if(p.length<4){saveMsg.textContent='اجعل الرقم السري 4 أرقام على الأقل.';return;}let r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'changePin',pin:adminPin,newPin:p})});let j=await r.json();saveMsg.textContent=j.ok?'تم تغيير الرقم السري. استخدم الرقم الجديد في المرة القادمة.':'تعذر تغيير الرقم السري.';if(j.ok){adminPin=p;newPin.value='';}}
-async function copyInsta(){try{await navigator.clipboard.writeText(data.insta||defaults.insta);alert('تم نسخ عنوان InstaPay');}catch(e){alert('عنوان InstaPay: '+(data.insta||defaults.insta));}}
+const defaults={name:"ماركت العباسي",tagline:"كل احتياجاتك في مكان واحد",offers:"تابع أحدث عروض ماركت العباسي.",offerImage:"",delivery:"01006760999",khaled:"01014969691",ahmed:"01061906867",map:"https://maps.app.goo.gl/xZQP3p8Xy9PgwATi6",insta:"kiqef@instapay",vod1:"01014969691",vod2:"01068065558"};
+let data={...defaults};
+const el=id=>document.getElementById(id);
+function phoneLink(n){return "tel:"+String(n||"").replace(/[^\d+]/g,"")}
+function waLink(n){return "https://wa.me/"+String(n||"").replace(/\D/g,"")}
+function render(){
+ el("storeName").textContent=data.name;el("tagline").textContent=data.tagline;el("offersText").textContent=data.offers;
+ el("offerImageLink").style.display=data.offerImage?"block":"none";if(data.offerImage)el("offerImageLink").href=data.offerImage;
+ el("deliveryCall").href=phoneLink(data.delivery);el("deliveryWa").href=waLink(data.delivery);
+ el("khaledCall").href=phoneLink(data.khaled);el("ahmedCall").href=phoneLink(data.ahmed);
+ el("mapTile").href=data.map||"#";
+ el("insta").textContent="InstaPay: "+data.insta;
+ el("insta").onclick=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(data.insta);alert("تم نسخ حساب InstaPay. افتح تطبيق InstaPay وأكمل التحويل يدويًا.");}catch(_){alert("حساب InstaPay: "+data.insta+" — افتح التطبيق وأكمل التحويل يدويًا.");}};
+ el("insta").href="https://www.instapay.eg/";
+ el("vod1").href=phoneLink(data.vod1);el("vod2").href=phoneLink(data.vod2);
+}
+function fill(){const map={fName:"name",fTagline:"tagline",fOffers:"offers",fOfferImage:"offerImage",fDelivery:"delivery",fKhaled:"khaled",fAhmed:"ahmed",fMap:"map",fInsta:"insta",fVod1:"vod1",fVod2:"vod2"};for(const [id,k] of Object.entries(map))el(id).value=data[k]||""}
+async function load(){try{const r=await fetch("/api/config",{cache:"no-store"});if(r.ok){const j=await r.json();data={...defaults,...j};}}catch(e){}render()}
+el("adminOpen").onclick=()=>{el("admin").classList.toggle("show");fill()};
+el("save").onclick=async()=>{const pin=el("pin").value;if(!pin){el("status").textContent="اكتب الرقم السري أولاً.";return}
+const map={fName:"name",fTagline:"tagline",fOffers:"offers",fOfferImage:"offerImage",fDelivery:"delivery",fKhaled:"khaled",fAhmed:"ahmed",fMap:"map",fInsta:"insta",fVod1:"vod1",fVod2:"vod2"};const payload={pin};for(const [id,k] of Object.entries(map))payload[k]=el(id).value.trim();
+el("status").textContent="جاري الحفظ...";
+try{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw new Error(j.error||"تعذر الحفظ");data={...defaults,...payload};delete data.pin;render();el("status").textContent="تم الحفظ بنجاح، وستظهر التعديلات لكل الزوار.";el("pin").value="";}catch(e){el("status").textContent="تعذر الحفظ السحابي. تأكد من إنشاء KV وربطها باسم STORE ثم أعد النشر. ("+e.message+")";}}
 load();
 </script>
 </body></html>

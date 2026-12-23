@@ -1,27 +1,21 @@
-# ماركت العباسي — Cloudflare Pages
+# ماركت العباسي - Cloudflare Pages
 
-## محتويات المشروع
-- `index.html`: صفحة العملاء ولوحة التحكم.
-- `functions/api/config.js`: قراءة بيانات الصفحة.
-- `functions/api/admin.js`: حفظ البيانات وتغيير الرقم السري.
-- `wrangler.toml`: إعداد ربط Cloudflare KV.
+## الملفات
+- `index.html`: واجهة الموقع ولوحة التحكم.
+- `functions/api/config.js`: قراءة إعدادات المتجر.
+- `functions/api/admin.js`: حفظ الإعدادات.
+- يجب إنشاء KV Namespace وربطه بالمشروع باسم `STORE`.
 
-## النشر على Cloudflare Pages
-1. فك ضغط الملف وارفع المجلد إلى GitHub، أو ارفعه كمشروع Direct Upload في Cloudflare Pages.
-2. في Cloudflare افتح Workers & Pages ثم أنشئ Pages project واربط مستودع GitHub.
-3. اجعل Build command فارغاً، وBuild output directory هو `.`.
-4. من إعدادات المشروع افتح Settings > Functions > KV namespace bindings.
-5. أضف binding باسم `STORE` واربطه بـ KV Namespace جديد (مثلاً `market-alabbasi-data`).
-6. أعد نشر المشروع بعد إضافة الربط.
+## إعداد Cloudflare (مرة واحدة)
+1. من لوحة Cloudflare افتح **Storage & databases** ثم **Workers KV** (قد يظهر الاسم KV).
+2. اضغط **Create namespace** وأنشئ مساحة باسم `market-alabbasi-store`.
+3. ارجع إلى **Workers & Pages** وافتح مشروع Pages الخاص بالموقع.
+4. افتح **Settings** ثم **Bindings** ثم **Add** أو **Add binding**.
+5. اختر **KV Namespace**، واجعل Variable name أو Binding name هو `STORE`، واختر namespace `market-alabbasi-store`، ثم Save.
+6. افتح **Deployments** ثم أعد نشر آخر deployment (Retry deployment أو Create deployment).
 
 ## لوحة التحكم
-افتح رابط الموقع ثم اضغط «لوحة التحكم».
-الرقم السري الأولي: `242001`.
-غيّره من داخل لوحة التحكم بعد أول دخول.
+افتح الموقع واضغط «لوحة التحكم». الرقم السري الابتدائي: `242001`.
 
-## ملاحظات مهمة
-- البيانات تحفظ في Cloudflare KV وتظهر لكل الزوار عند إعادة تحميل الصفحة، ويظل رابط QR نفسه كما هو.
-- يجب إعداد KV binding باسم `STORE`؛ من دونه لن تعمل عمليات الحفظ وتغيير الرقم السري.
-- عنوان InstaPay الافتراضي المدرج هو `kiqef@instapay`. زر InstaPay ينسخ العنوان ويفتح الموقع الرسمي؛ لا ينفذ التحويل تلقائياً ولا يملأ المبلغ داخل التطبيق.
-- صورة العرض تُضاف كرابط صورة مباشر. استخدم رابطاً عاماً ينتهي عادةً بامتداد صورة مثل jpg أو png أو webp.
-- راجع بيانات الموقع ورقم InstaPay قبل نشر QR على نطاق واسع.
+## مهم
+InstaPay handle هو `kiqef@instapay`. الصفحة تنسخ الحساب وتفتح موقع InstaPay؛ المستخدم يكمل التحويل داخل التطبيق بنفسه. لا يتم تنفيذ تحويل تلقائي.
