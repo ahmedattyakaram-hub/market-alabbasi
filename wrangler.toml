@@ -1,0 +1,6 @@
+name = "market-alabbasi"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "STORE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
